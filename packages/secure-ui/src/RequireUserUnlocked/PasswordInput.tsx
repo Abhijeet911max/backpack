@@ -1,7 +1,5 @@
 import type { IconProps, InputProps } from "@coral-xyz/tamagui";
-
 import { useState } from "react";
-
 import { EyeIcon, EyeOffIcon, Input, Stack } from "@coral-xyz/tamagui";
 
 export function PasswordInput(
@@ -20,7 +18,7 @@ export function PasswordInput(
         backgroundColor="$baseBackgroundL1"
         borderRadius="$medium"
         placeholderTextColor="$baseTextMedEmphasis"
-        secureTextEntry={!show}
+        secureTextEntry={!show}  // ✅ CORRECT: !show means hide when show=false
         height="$input"
         autoCapitalize="none"
         {...currentInputProps}
@@ -44,21 +42,18 @@ export function PasswordInput(
           transform: [{ translateY: -0.5 * 20 }],
           height: 20,
           ...(currentInputProps?.direction === "rtl"
-            ? {
-                left: 15,
-              }
-            : {
-                right: 15,
-              }),
+            ? { left: 15 }
+            : { right: 15 }),
         }}
         onPress={() => {
           setShow((state) => !state);
         }}
       >
+        {/*  FIXED LOGIC */}
         {show ? (
-          <EyeOffIcon {...currentInputProps.passwordIconProps} />
+          <EyeIcon {...currentInputProps.passwordIconProps} />      // Show=true → EyeIcon (VISIBLE)
         ) : (
-          <EyeIcon {...currentInputProps.passwordIconProps} />
+          <EyeOffIcon {...currentInputProps.passwordIconProps} />   // Show=false → EyeOff (HIDDEN)
         )}
       </Stack>
     </Stack>
